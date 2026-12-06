@@ -1,0 +1,12 @@
+# 大二进制不进 git（通过 GitHub Releases 分发）
+firmware/*.BIN
+firmware/*.bin
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 本地/临时产物
+.tmp/
+*.log
+.DS_Store
