@@ -2,7 +2,25 @@
 
 E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。
 
-## 最新版本：v1.0.15 — Stage13 胶片 LOOK（已真机验收）
+## 当前版本：v1.4.0 — 移植 E-M1 III 的 HUD 修复（方案 A）
+
+| 项目 | 值 |
+|---|---|
+| 固件文件 | `E125_v1.4.0_HUD.BIN`（93,050,944 B，见 GitHub Release **v1.4.0** 附件） |
+| SHA-256 | `8ba73b698e3a1a913120c3c4d88a43d5176b527d48bd48fa7bef256dd3f60325` |
+| 基底 | `E125_v1.3.0_C_IDFIX.BIN`（真机已验证 LUT） |
+| 改动量 | block0 明文 204 B / 8 处写入区，其余 4 个块逐字节不动 |
+| 状态 | 静态语义 59/59、运行时 DRAM 探针 16/16、13 帧导航回归 14/14 一致；fid=17 字模待真机目视 |
+| 保底版 | `E125_v1.4.0_HUD_FID25.BIN`（fid=25 + 去冒号标签），详见交付报告 §7 |
+
+将上游 E-M1 III 的 HUD 修复移植到 E125：标签框 **48 → 112 px**、字体 **fid 25 → 17**，
+HUD 短名改为固件内置的 8 槽唯一 tag（`1:LEM` … `8:HAS`）。上游实时读 SD 卡名字，
+E-M1 II 的 loader 内存布局不同，本版走上游 fallback 的静态名表（详见报告 §4）。
+
+补丁清单：[`patches/E125_v1.4.0_HUD.patch.json`](patches/E125_v1.4.0_HUD.patch.json)
+完整报告：[`docs/E125_v1.4.0_HUD移植_交付报告.md`](docs/E125_v1.4.0_HUD移植_交付报告.md)
+
+## 早期版本：v1.0.15 — Stage13 胶片 LOOK（已真机验收）
 
 从 `bk2gf59w5d-ui/em1x-mod` Release v2.1.0（E-M1X 专用 Builder）逆向并等价移植到 E125。
 
@@ -20,7 +38,10 @@ E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。
 
 ## 下载
 
-固件二进制放在 GitHub Releases 的 **v1.0.15** 附件中（本仓库不跟踪打包的 BIN）。原厂恢复固件同样作为该 Release 的附件提供。
+固件二进制放在 GitHub Releases 附件中（本仓库不跟踪打包的 BIN）：
+
+- **v1.4.0**：`E125_v1.4.0_HUD.BIN`（推荐 A 版），见 Release **v1.4.0**。
+- **v1.0.15**：`E125_v1.0.15_STAGE13_LOOK.BIN`，原厂恢复固件 `E125_v3.7.0_FACTORY.BIN` 同在该 Release。
 
 **解包后的明文 body 随仓库分发**：`extracted/E125_v3.7.0_body.bin`（23 MB，原厂 block 0 去混淆后的代码/数据基准）。这是所有补丁和逆向的地址基准，可直接用于反汇编和查表。来源、SHA、重新生成方法见 [`docs/E125_固件解包说明.md`](docs/E125_固件解包说明.md)。
 
@@ -48,7 +69,7 @@ MENU → [拍摄菜单 1] → [画面模式 / Picture Mode]
 ```
 firmware/   打包固件与原厂恢复固件（不进 git，见 Release 附件）
 extracted/  原厂解包明文 body（23MB，逆向地址基准）
-patches/    v1.0.15 补丁清单（base64 / hex 偏移格式）
+patches/    各版本补丁清单（base64 / hex 偏移格式，含 v1.4.0 HUD）
 scripts/    构建、验证、逆向分析脚本（已改为仓库相对路径）
 upstream/   官方 E-M1X Stage13 补丁 manifest（逆向输入）
 docs/       移植报告、真机验收报告、刷机说明、解包说明
@@ -87,7 +108,8 @@ node scripts/disfull.mjs <binary> <start> <count>   # MN10300 反汇编
 
 | 版本 | 说明 |
 |---|---|
-| v1.0.15 | Stage13 胶片 LOOK（当前 latest，真机通过） |
+| v1.4.0 | v1.3.0-C 基底 + E-M1 III HUD 修复（112 px 标签框、fid=17、内置 8 槽名表），Release 已发布，待真机目视字模 |
+| v1.0.15 | Stage13 胶片 LOOK（真机通过） |
 | v1.0.14 | 自研 LUT CURVE8（真机曾死机，原因：原厂 CALL mask=0xf0 不保护 A1） |
 | v1.0.16 | v1.0.14 的 A1 修复版，未真机验证；与 Stage13 线无关 |
 | v1.0.12 | 自研 LUT CURVE，代码洞越界导致真机死机 |
