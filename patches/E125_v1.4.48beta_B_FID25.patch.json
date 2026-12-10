@@ -1,0 +1,73 @@
+{
+ "format": "e125-fw-byte-patches/1",
+ "profile": "E125 v1.4.0 = v1.3.0-C + 移植 E-M1 III HUD 修复 (宽度48->112px + fid25 + 内置8槽名/nocolon)",
+ "base": {
+  "file": "E125_v1.3.0_C_IDFIX.BIN",
+  "sha256": "6895f09b868dea2d179fd8e635385a3f55e5703d18cc740f14baf5e5b422374f"
+ },
+ "output": {
+  "file": "E125_v1.4.0_HUD_FID25.BIN",
+  "sha256": "f214bfe90ac5365f41fbd87d5ebb32c5c859fc18cc5fbc37efb898655311417a",
+  "size": 93050944
+ },
+ "block": 0,
+ "hud": {
+  "fid": 25,
+  "label_style": "nocolon",
+  "names": [
+   "1LEM",
+   "2LEC",
+   "3POR",
+   "4TRI",
+   "5FIC",
+   "6FLO",
+   "7NEO",
+   "8HAS"
+  ],
+  "code_cave_body": "0x00236564",
+  "str_cave_body": "0x00236600"
+ },
+ "changed_bytes": 204,
+ "patches": [
+  {
+   "offset": "0x00BA76EA",
+   "data": "8f70",
+   "note": "HUD width TFT 48->112"
+  },
+  {
+   "offset": "0x00BA76F5",
+   "data": "8f70",
+   "note": "HUD width EVF 48->112"
+  },
+  {
+   "offset": "0x00236600",
+   "data": "31004c0045004d00000000000000000032004c00450043000000000000000000330050004f00520000000000000000003400540052004900000000000000000035004600490043000000000000000000360046004c004f00000000000000000037004e0045004f00000000000000000038004800410053000000000000000000",
+   "note": "HUD 8 槽名字表 (UTF-16LE, 16B/槽)"
+  },
+  {
+   "offset": "0x00236564",
+   "data": "88f8c004fcdc20762560f150420c8019fa738000dc96119700",
+   "note": "hud_set_dynamic (写名字指针到 SP+12, 切 fid=25)"
+  },
+  {
+   "offset": "0x002365E4",
+   "data": "8019fa738000009cddee0ac900e010dc93119700",
+   "note": "hud_rst (恢复 fid=25)"
+  },
+  {
+   "offset": "0x00BA76FF",
+   "data": "dc65ee68ffcbcbcbcbcbcbcbcbcbcb",
+   "note": "set_dyn -> JMP hud_set_dynamic"
+  },
+  {
+   "offset": "0x00BA772E",
+   "data": "5d0ccb",
+   "note": "str_load: a1 = SP -> a1 = [SP+12] 动态名字指针"
+  },
+  {
+   "offset": "0x00BA777D",
+   "data": "dc67ee68ffcbcbcbcb",
+   "note": "rst -> JMP hud_rst"
+  }
+ ]
+}
