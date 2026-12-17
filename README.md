@@ -2,9 +2,9 @@
 
 E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。固件二进制在 [GitHub Releases](https://github.com/jinl1874/em12-firmware/releases) 下载（本仓库不跟踪打包的 BIN）。
 
-## v1.4.9 — 电子快门声（v2.0.04 开发线 · 真机全验）
+## v1.4.9 — 电子快门声（真机全验）
 
-> 该功能基于 **v2.0.04**（`E1259999.BIN` 开发线）单独构建，不属于下方 v1.4.8 XPAN 固件；源码/文档在本分支 `research/es-shutter-sound`。
+> 以 **v1.4.8 XPAN8** 为基底构建（`patches/E125_v1.4.9_ES_SHUTTER_9SOUNDS.patch.json` 可直接重建）；源码/文档在本分支 `research/es-shutter-sound`。
 
 **版本**：v1.4.9（内部构建 ip97）
 **最终件**：ip97 `_t_c1_ip97.bin`（93,050,944 B，写入 SD 卡即 `DCOLYMP/E1259999.BIN`）
@@ -42,6 +42,8 @@ E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。固�
 - 播放包装器 TSB `0x6072D260` / FAST `0x6072F5D4` 门槛改为 `CALL SEL`；SEL 在 setting 1025 变化时用固件 `malloc 0x6002329A` 分配 8×16 KB 连续 DRAM 缓冲（步长 `0x4040`，实测 `0xA1DD36C0`），线性插值展开为 48 kHz WAV（RIFF 头 + `LIST/INFO/IKEY=PRM_AUD_BGM_VOL`）并写入 `WAVE_OBJ 0x60257760`（+4 io_adr / +8 io_length）；连拍/连续快门复用同一缓冲。
 - 真机验证：10 项弹窗/说明/居中、9 段声音、Nyan 完整 1.32s、单张/L/H 连拍/连续快门有声且不死机、切换即时生效、AF/关机正常。
 - 说明文档：[`docs/E125_v1.4.9_电子快门声_9音源_README.md`](docs/E125_v1.4.9_电子快门声_9音源_README.md)
+- 补丁 JSON：[`patches/E125_v1.4.9_ES_SHUTTER_9SOUNDS.patch.json`](patches/E125_v1.4.9_ES_SHUTTER_9SOUNDS.patch.json)
+- 构造脚本：`python scripts/build_e125_v1.4.9_es_shutter.py`（`firmware/E125_v1.4.8_XPAN8.BIN` + 补丁 JSON → `E125_v1.4.9_ES_SHUTTER_9SOUNDS.BIN`，校验输出 SHA `bbf4a727…`）
 - 开发报告与存档脚本：[`docs/es-shutter-sound/`](docs/es-shutter-sound/)（报告 183–194、`build_c1_ip97.py`、`emu_probe_ip97.py`）
 - 回退：ip95（`3e97bb18…`，Nyan 为 17.wav）或 ip92（`23a601e5…`）。
 
