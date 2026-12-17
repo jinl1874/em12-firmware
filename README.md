@@ -2,10 +2,11 @@
 
 E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。固件二进制在 [GitHub Releases](https://github.com/jinl1874/em12-firmware/releases) 下载（本仓库不跟踪打包的 BIN）。
 
-## 电子快门声（v2.0.04 开发线 · 真机全验）
+## v1.4.9 — 电子快门声（v2.0.04 开发线 · 真机全验）
 
 > 该功能基于 **v2.0.04**（`E1259999.BIN` 开发线）单独构建，不属于下方 v1.4.8 XPAN 固件；源码/文档在本分支 `research/es-shutter-sound`。
 
+**版本**：v1.4.9（内部构建 ip97）
 **最终件**：ip97 `_t_c1_ip97.bin`（93,050,944 B，写入 SD 卡即 `DCOLYMP/E1259999.BIN`）
 **SHA-256**：`bbf4a7278b554f09b1cf31c60613fab073cfaddbc14ac1c2cc0b831647717e52`
 
