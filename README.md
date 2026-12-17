@@ -2,6 +2,48 @@
 
 E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。固件二进制在 [GitHub Releases](https://github.com/jinl1874/em12-firmware/releases) 下载（本仓库不跟踪打包的 BIN）。
 
+## 电子快门声（v2.0.04 开发线 · 真机全验）
+
+> 该功能基于 **v2.0.04**（`E1259999.BIN` 开发线）单独构建，不属于下方 v1.4.8 XPAN 固件；源码/文档在本分支 `research/es-shutter-sound`。
+
+**最终件**：ip97 `_t_c1_ip97.bin`（93,050,944 B，写入 SD 卡即 `DCOLYMP/E1259999.BIN`）
+**SHA-256**：`bbf4a7278b554f09b1cf31c60613fab073cfaddbc14ac1c2cc0b831647717e52`
+
+### 怎么开启
+
+1. 把固件改名 `E1259999.BIN` 放入 SD 卡 `DCOLYMP/`；
+2. 相机 OFF → **按住 OK 不放** → 拨到 ON 刷入（橙灯常亮约 10–20 秒，期间勿断电/拔卡）；
+3. 开机后：`MENU → 拍摄菜单 1 → 电子快门声（第 6 行）` → 按 `OK` / `→` 弹出 10 个选项；
+4. 选「关」= 完全静音；选任一音效 = 电子快门（单张 / 连续快门 / L/H 静音连拍）发声；设置保存于 setting **1025**，重启保持，切换后下次触发即生效。
+
+### 可选音效（10 项）
+
+| 序 | 菜单显示 | 说明文字 | 音源 |
+|---|---|---|---|
+| 0 | 关 | 关闭电子快门声。 | 静音 |
+| 1 | 原声 | 电子快门声：原声。 | OM-1 经典电子快门音（`s1_48k_ikey.wav`） |
+| 2 | 轻响 | 快门声：单声清响 | `4.wav` |
+| 3 | 连响 | 快门声：三连响 | `18.wav`（多连响） |
+| 4 | PENTAX ME | 快门声：Pentax ME | `6.wav` |
+| 5 | A92 | 快门声：A92 | `19.wav` |
+| 6 | Z8 | 快门声：Z8 | `16.wav` |
+| 7 | Kodak | 快门声：Kodak Brownie | `7.wav` |
+| 8 | Ciallo | 快门声音：Ciallo | `20.wav` |
+| 9 | Nyan | 电子快门声：Nyan。 | 最初上传的问候 MP3 解码件（完整 1.32s，不截断） |
+
+- 固件中文字库缺「经 / 枪 / 哒 / 尼 / 康 / 脆」等字形，故菜单用同义可用字（原声 / 连响 / 单声清响；A92、Z8 说明去品牌；Ciallo 花体符号不支持）。
+- 所有选项在弹窗中按实际字宽精确居中。
+
+### 实现摘要
+
+- C1 孤儿 spinner item `0xFB` 绑定 setting 1025；`getter=0x602DA602`，`setter=0x602FB89E`。
+- sec5 音频安全区 `0x60A9655C..0x60A9D9F8`（≈29,852 B）存放 9 段低采样率源：8k×6（7 段）、6k×8（Ciallo）、6k×8 **8bit**（Nyan，完整 1.32s）。
+- 播放包装器 TSB `0x6072D260` / FAST `0x6072F5D4` 门槛改为 `CALL SEL`；SEL 在 setting 1025 变化时用固件 `malloc 0x6002329A` 分配 8×16 KB 连续 DRAM 缓冲（步长 `0x4040`，实测 `0xA1DD36C0`），线性插值展开为 48 kHz WAV（RIFF 头 + `LIST/INFO/IKEY=PRM_AUD_BGM_VOL`）并写入 `WAVE_OBJ 0x60257760`（+4 io_adr / +8 io_length）；连拍/连续快门复用同一缓冲。
+- 真机验证：10 项弹窗/说明/居中、9 段声音、Nyan 完整 1.32s、单张/L/H 连拍/连续快门有声且不死机、切换即时生效、AF/关机正常。
+- 说明文档：[`docs/E125_v2.0.04_电子快门声_9音源_README.md`](docs/E125_v2.0.04_电子快门声_9音源_README.md)
+- 开发报告与存档脚本：[`docs/es-shutter-sound/`](docs/es-shutter-sound/)（报告 183–194、`build_c1_ip97.py`、`emu_probe_ip97.py`）
+- 回退：ip95（`3e97bb18…`，Nyan 为 17.wav）或 ip92（`23a601e5…`）。
+
 ## 最新版本：v1.4.8 — XPAN 65:24（Latest · 真机全验）
 
 | 项目 | 值 |
