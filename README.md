@@ -41,7 +41,7 @@ E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。固�
 - sec5 音频安全区 `0x60A9655C..0x60A9D9F8`（≈29,852 B）存放 9 段低采样率源：8k×6（7 段）、6k×8（Ciallo）、6k×8 **8bit**（Nyan，完整 1.32s）。
 - 播放包装器 TSB `0x6072D260` / FAST `0x6072F5D4` 门槛改为 `CALL SEL`；SEL 在 setting 1025 变化时用固件 `malloc 0x6002329A` 分配 8×16 KB 连续 DRAM 缓冲（步长 `0x4040`，实测 `0xA1DD36C0`），线性插值展开为 48 kHz WAV（RIFF 头 + `LIST/INFO/IKEY=PRM_AUD_BGM_VOL`）并写入 `WAVE_OBJ 0x60257760`（+4 io_adr / +8 io_length）；连拍/连续快门复用同一缓冲。
 - 真机验证：10 项弹窗/说明/居中、9 段声音、Nyan 完整 1.32s、单张/L/H 连拍/连续快门有声且不死机、切换即时生效、AF/关机正常。
-- 说明文档：[`docs/E125_v2.0.04_电子快门声_9音源_README.md`](docs/E125_v2.0.04_电子快门声_9音源_README.md)
+- 说明文档：[`docs/E125_v1.4.9_电子快门声_9音源_README.md`](docs/E125_v1.4.9_电子快门声_9音源_README.md)
 - 开发报告与存档脚本：[`docs/es-shutter-sound/`](docs/es-shutter-sound/)（报告 183–194、`build_c1_ip97.py`、`emu_probe_ip97.py`）
 - 回退：ip95（`3e97bb18…`，Nyan 为 17.wav）或 ip92（`23a601e5…`）。
 
