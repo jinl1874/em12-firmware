@@ -2,7 +2,7 @@
 
 The [v1.6.0 D13 release notes](E125_v1.6.0_D13_README.md) describe a Grain setting with little or no visible effect in live view or saved JPEGs. We investigated whether the camera could use the grain seen in the Grainy Film I and II ART filters with other picture modes, including color recipes.
 
-**We could pass a grain setting through part of the processing pipeline. We could not reliably add visible grain while preserving the selected picture mode and its colors.** The investigation is paused. The findings below concern experimental builds and in-camera JPEGs.
+**We could pass a grain setting through part of the processing pipeline. We could not reliably add visible grain while preserving the selected picture mode and its colors.** The findings below concern experimental builds and in-camera JPEGs.
 
 ## Implementing the recipe Grain field
 
@@ -101,8 +101,44 @@ Use a fixed camera, manual exposure, fixed low ISO, fixed white balance, constan
 
 Use the first frame as a counter baseline. Match the job address at the switch, at return and at the JPEG boundary. Reject stale records and all-ones diagnostics. Preview processing can advance global counters between frames. If logging through EXIF UserComment, reserve an empty field and disable any competing recipe-name writer for that run. Check the saved JPEG independently of the display.
 
+## Why the Natural experiment never reached the override (TEST8G and TEST8H)
+
+TEST8G recorded no accepted calls across six Natural JPEGs. TEST8H kept the same checks at `0x3D067C` and removed the override. It counted the first failed check for each invocation and saved the most recent inputs separately. Eight ISO 200 JPEGs carried valid records. The switch sequence was off/on for Natural, off/on for Monochrome, off for both Grainy Film variants, then on/off for Natural.
+
+Between the first and last records, 3,370 calls completed the diagnostic. Each row counts calls that passed **all** checks up to that point.
+
+| Check | Calls remaining |
+| --- | ---: |
+| 32-bit selector key (D2) = 2 | 1,001 |
+| D1 switch byte = 1 | 691 |
+| Picture field (request `+0x0A`) = 2 | 691 |
+| Stage (`+0x0C`) = 0 | 691 |
+| Mode (`+0x10`) = 0 | 685 |
+| Effect (`+0x72E`) = `0x0400` | 0 |
+
+All 685 candidates failed the last check. The eight latest-input snapshots each showed stage, mode and effect equal to zero. We did not record the individual effect values for all 685 calls. These counts span profile changes and may include preview work. They cannot identify the call that produced a specific JPEG or establish when the effect field changes.
+
+## Two different selector paths (offline)
+
+The last recorded keys were 2 for Natural, 5 for Monochrome, `0x01010068` for Grainy Film I and `0x01020068` for II. Both ART variants had picture field `0x68`. We replayed the recorded fields in the TEST8G emulator with synthetic values for unobserved inputs. All eight replays returned 0 at the first selector call (`0x354D5C`), skipping the second call at `0x3BBD16`. TEST8H did not measure those returns on the camera.
+
+**Selector 1.** Both ART keys map to `0x3D06C0` through the table at runtime address `0x6054CA7C`. We checked the local branches with Ghidra's processor specification, angr and the instruction emulator.
+
+- For stages other than `0x0100`, execution continues at `0x3D07D5`. In mode 0 this path reads `+0x72E`.
+- At stage `0x0100`, mode 0 and byte `+0x70F` equal to 2 lead to a zero result. The other combinations at that stage select 1.
+
+None of the eight snapshots showed stage `0x0100`. It remains an open question whether the camera uses this branch during still capture.
+
+**Selector 32.** In emulator memory only, we skipped the final effect rejection in TEST8G. For Natural (key 2), we set stage, mode and effect to zero. D1 off returned 0. D1 on forced both selector results to 32 and set `+0x724` to 3. The 32 KiB output buffer matched the key 11, stage `0x0902`, level 3 control across two initial fills and three flag settings.
+
+| Parameter bank relative to output `+0x1CC4` | Selector 1 | Selector 32 |
+| --- | --- | --- |
+| Word at `+0x88` for levels 1, 2, 3 (decimal) | 1024, 1024, 1024 | 50, 75, 100 |
+
+In the selector 32 control, only that word changed across the three levels. For selector 1, varying `+0x724` from 0 to 3 left the compared buffer unchanged for both ART keys. With zero-filled output, selector 1 and selector 32 at level 3 differed in nine words at bank offsets `0x04`, `0x08`, `0x5C`, `0x60`, `0x7C`, `0x84`, `0x88`, `0x94` and `0xAC`. The two paths may interpret the same offset differently. These tests compare configuration data only. They do not establish that either selector generates visible grain.
+
 ## What remains open
 
-The tests leave open whether the camera can generate grain independently of the ART filter. The most useful next comparison would trace the image operations scheduled for Grainy Film I and II, Monochrome and another ART filter. A control run with logging enabled and the experimental redirect disabled would first help determine why the diagnostic records were lost.
+For both ART keys, record stage, `+0x70F`, the actual return value at each selector call and the job address. Match the job to the saved JPEG before attributing selector 1 or 32 to still capture. This would test whether the stage-specific branch runs between snapshots and whether selector 32 occurs naturally during Grainy Film processing.
 
 For recipe authors, the available evidence does not support treating the Grain value as a reliable strength control for color JPEGs.
