@@ -1,4 +1,4 @@
-// E-M1 II D13 v1.6.0 Q-LUT quick-selection bitmap text patch.
+// E-M1 II v1.6.0 D13 / v1.6.1-alpha D18 Q-LUT quick-selection bitmap text patch.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -29,7 +29,16 @@ for(const [at,buf] of code)console.log(at.toString(16),buf.length,'capacity',at=
 
 const src=process.argv[2], dst=process.argv[3];
 if(!src||!dst||fs.existsSync(dst)||fs.existsSync(dst+'.json'))throw Error('Usage: node patch_e125_d13_preview.mjs SOURCE.BIN NEW_OUTPUT.BIN');
-const hash=b=>crypto.createHash('sha256').update(b).digest('hex');const input=fs.readFileSync(src);assert(['d5ca2cb0edf053d66963d7cbeb72fb56ea7124401d0d601505dc015455cb66fc','c13577c71c4f2fd96a212aaeb9c780c2d2c09fb9fad4f8187d34e9ca94667014'].includes(hash(input)),'Wrong source firmware');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');const input=fs.readFileSync(src);
+// Supported sources (D13 and D18 share the same overlay helper anchors; D18 edits leave this region untouched).
+const sources=new Set([
+'d5ca2cb0edf053d66963d7cbeb72fb56ea7124401d0d601505dc015455cb66fc', // v1.6.0 D13
+'c13577c71c4f2fd96a212aaeb9c780c2d2c09fb9fad4f8187d34e9ca94667014', // D13 + PR #4 (TEST3 base)
+'21910d6ce2c1cd205afbdcc85025928cc44aa6b047f18ca6b2fd61df1befed06', // v1.6.0 D13 + PR #4 English patch
+'fa8f90d711a37a908c8fd6593a797bb46415ac0cf47b590d31c9e683c055f30b', // v1.6.1-alpha D18
+'3da0f74d19ea4dcef85a623f77398e18c8957ec776f2e4cd724e98cd47c300c2', // v1.6.1-alpha D18 + PR #4 English patch
+]);
+assert(sources.has(hash(input)),'Wrong source firmware');
 const lanes=[1,3,0,2,6,4,7,5,11,10,9,8,13,14,12,15];function transform(data,enc){const out=Buffer.alloc(data.length);for(let p=0;p<data.length;p+=16)for(let k=0;k<16;k++)if(enc)out[p+lanes[k]]=data[p+k]^255;else out[p+k]=data[p+lanes[k]]^255;return out;}
 function sum32(data){let r=0;for(let p=0;p<data.length;p+=4)r=(r+data.readUInt32LE(p))>>>0;return r;}
 const len=input.readUInt32LE(12),tail=32+len,before=transform(input.subarray(32,tail),false),body=Buffer.from(before);const end=0x4c240e;

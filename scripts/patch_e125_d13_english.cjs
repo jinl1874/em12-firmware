@@ -7,7 +7,12 @@ if (!input || !output || fs.existsSync(output) || fs.existsSync(output + '.json'
 }
 const original = fs.readFileSync(input);
 const hash = data => crypto.createHash('sha256').update(data).digest('hex');
-if (hash(original) !== 'd5ca2cb0edf053d66963d7cbeb72fb56ea7124401d0d601505dc015455cb66fc') throw Error('Wrong source firmware');
+// Supported sources: v1.6.0 D13 and v1.6.1-alpha D18 (same string pools; D18 edits leave them untouched).
+const sources = new Set([
+  'd5ca2cb0edf053d66963d7cbeb72fb56ea7124401d0d601505dc015455cb66fc', // v1.6.0 D13
+  'fa8f90d711a37a908c8fd6593a797bb46415ac0cf47b590d31c9e683c055f30b', // v1.6.1-alpha D18
+]);
+if (!sources.has(hash(original))) throw Error('Wrong source firmware');
 const lanes = [1,3,0,2,6,4,7,5,11,10,9,8,13,14,12,15];
 const imageBase = 0x60021020;
 const patched = Buffer.from(original);
