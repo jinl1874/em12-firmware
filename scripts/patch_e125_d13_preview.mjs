@@ -36,7 +36,8 @@ const sources=new Set([
 'c13577c71c4f2fd96a212aaeb9c780c2d2c09fb9fad4f8187d34e9ca94667014', // D13 + PR #4 (TEST3 base)
 '21910d6ce2c1cd205afbdcc85025928cc44aa6b047f18ca6b2fd61df1befed06', // v1.6.0 D13 + PR #4 English patch
 'fa8f90d711a37a908c8fd6593a797bb46415ac0cf47b590d31c9e683c055f30b', // v1.6.1-alpha D18
-'3da0f74d19ea4dcef85a623f77398e18c8957ec776f2e4cd724e98cd47c300c2', // v1.6.1-alpha D18 + PR #4 English patch
+'3da0f74d19ea4dcef85a623f77398e18c8957ec776f2e4cd724e98cd47c300c2', // v1.6.1-alpha D18 + PR #4 English patch (before block1 strings)
+'2370124ed33cd502029fb3ed6be2fca8c7782cfb95289506487bfc48ff5a9566', // v1.6.1-alpha D18 + PR #4 English patch incl. block1 composite-shot strings
 ]);
 assert(sources.has(hash(input)),'Wrong source firmware');
 const lanes=[1,3,0,2,6,4,7,5,11,10,9,8,13,14,12,15];function transform(data,enc){const out=Buffer.alloc(data.length);for(let p=0;p<data.length;p+=16)for(let k=0;k<16;k++)if(enc)out[p+lanes[k]]=data[p+k]^255;else out[p+k]=data[p+lanes[k]]^255;return out;}
