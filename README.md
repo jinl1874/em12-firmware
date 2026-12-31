@@ -1,6 +1,8 @@
 # EM12 Firmware（Olympus OM-D E-M1 Mark II / E125）
 
-本仓库为 E-M1 II（E125，原厂 v3.7.0）第三方固件修改项目，与 Olympus / OM SYSTEM 无关联。固件二进制不进 git，统一在 [GitHub Releases](https://github.com/jinl1874/em12-firmware/releases) 下载。
+> **简体中文** ｜ [English](README_EN.md)
+
+本仓库为 E-M1 II（E125，原厂 v3.7.0）第三方固件修改项目，与 Olympus / OM SYSTEM 无关联。固件二进制不进 git，统一在 [GitHub Releases](https://github.com/jinl1874/em12-firmware/releases) 下载。当前正式版为 **v1.6.0 D13**（2026-12-24 发布）。
 
 ## 一、免责声明
 
@@ -12,11 +14,12 @@
 
 | 版本 | 文件 / SHA-256 | 状态 |
 |---|---|---|
-| **v1.6.0 正式版（D13）** | `E125_v1.6.0_D13.BIN`（93,050,944 B）<br>`d5ca2cb0edf053d66963d7cbeb72fb56ea7124401d0d601505dc015455cb66fc` | 当前版本；发布者初步实机测试，仍需更多机身/镜头/存储卡样本。见 [Release v1.6.0](https://github.com/jinl1874/em12-firmware/releases/tag/v1.6.0) · [完整说明](docs/E125_v1.6.0_D13_README.md) |
+| **v1.6.0 正式版（D13）** | `E125_v1.6.0_D13.BIN`（93,050,944 B）<br>`d5ca2cb0edf053d66963d7cbeb72fb56ea7124401d0d601505dc015455cb66fc` | GitHub Latest，当前版本；发布者初步实机测试，仍需更多机身/镜头/存储卡样本。见 [Release v1.6.0](https://github.com/jinl1874/em12-firmware/releases/tag/v1.6.0) · [完整说明](docs/E125_v1.6.0_D13_README.md) |
 | v1.5.2（回退推荐） | `E125_v1.5.2_ColorWheel.BIN`<br>`f389b87341174d250c08487a7c78f1f1dc7fcdf651a438d411c25466130d869a` | 真机全验，可作回退包。见 [Release v1.5.2](https://github.com/jinl1874/em12-firmware/releases/tag/v1.5.2) |
 | 原厂恢复 | `E125_v3.7.0_FACTORY.BIN` | 故障救回用，见 [Release v1.4.0-Stable](https://github.com/jinl1874/em12-firmware/releases/tag/v1.4.0-Stable) |
 
 > 机内设置菜单仍显示版本 `3.7.0` 属正常，请以上述 SHA-256 核对固件。GitHub 自动生成的 Source code 压缩包不含刷机文件，请下载 Release 附件中的 BIN。
+> 另有面向开发测试的 `v1.6.1-alpha`（D18，Release `E125-D18-TEST.zip`，SHA `fa8f90d7…`），含尚未收口的实验功能，不建议普通用户刷写；日常使用请以 v1.6.0 D13 为准。
 
 ## 三、所有功能（v1.6.0 含）
 
