@@ -1,0 +1,157 @@
+{
+  "schema": "e125-feature-manifest/1",
+  "target": "Olympus OM-D E-M1 Mark II (E125), factory v3.7.0",
+  "release": "v1.6.0 stable (D13)",
+  "docs": [
+    "docs/E125_v1.6.0_D13_README.md",
+    "docs/E125_v1.6.0_D13_PATCH_MANIFEST.md",
+    "docs/E125_固件解包说明.md"
+  ],
+  "builds": {
+    "factory": {
+      "file": "E125_v3.7.0_FACTORY.BIN",
+      "size": 93050944,
+      "sha256": "691a8a8e90af75b3848b70856a3a49ef24d72394cdfd2766fa37bdfe6325de70"
+    },
+    "v1.5.2": {
+      "file": "E125_v1.5.2_ColorWheel.BIN",
+      "size": 93050944,
+      "sha256": "f389b87341174d250c08487a7c78f1f1dc7fcdf651a438d411c25466130d869a"
+    },
+    "v1.6.0_alpha_D09": {
+      "file": "E125_v1.6.0_alpha_D09.BIN",
+      "size": 93050944,
+      "sha256": "b2d0c297b0560025f2730facb447e545e366fddf48e0bbf870a77849f2f6d23f"
+    },
+    "v1.6.0_D13": {
+      "file": "E125_v1.6.0_D13.BIN",
+      "size": 93050944,
+      "sha256": "d5ca2cb0edf053d66963d7cbeb72fb56ea7124401d0d601505dc015455cb66fc"
+    },
+    "v1.6.1_alpha_D18": {
+      "file": "E125_v1.6.1-alpha_D18.BIN",
+      "size": 93050944,
+      "sha256": "fa8f90d711a37a908c8fd6593a797bb46415ac0cf47b590d31c9e683c055f30b"
+    }
+  },
+  "container": {
+    "format": "OE",
+    "blocks": 5,
+    "header_size": 32,
+    "tail_size": 32,
+    "body_len_offset": 12,
+    "flags_offset": 20,
+    "patched_block": 0,
+    "scramble_perm": [1, 3, 0, 2, 6, 4, 7, 5, 11, 10, 9, 8, 13, 14, 12, 15],
+    "scramble_xor": 255,
+    "checksum": "with tail+0x1C cleared to zero: sum32(head) + sum32(plain_body) + sum32(tail) == 0",
+    "data_base": "0x60021020",
+    "code_runtime_base": "0x60000000",
+    "emu_notation_base": "0x50000000",
+    "section_table_must_not_change": true
+  },
+  "feature_diff_v152_to_v160_d13": [
+    {
+      "area": "video_shutter_speed_angle",
+      "v152": false,
+      "v160_d13": true,
+      "origin": "D09",
+      "summary": "Shutter speed / shutter angle switching, ISO / EI switching (normal EI 200, OM-Log 400 EI 400), E1 auto-ISO extension, D2 dark-red night view"
+    },
+    {
+      "area": "video_picture_modes",
+      "v152": false,
+      "v160_d13": true,
+      "origin": "D09",
+      "summary": "OM-Cinema 1 / 2, Soft Tone, OM-Log"
+    },
+    {
+      "area": "custom_picture_modes",
+      "v152": "6 slots",
+      "v160_d13": "10 slots (+Velvia, Kodachrome64, Soft Portrait, Cool Chrome; selection in LUT12.IDX)",
+      "origin": "D13"
+    },
+    {
+      "area": "q_lut_quick_switch",
+      "v152": "Q-key toggle + dial",
+      "v160_d13": "Hold+dial switching with name/index/progress bar, fewer redundant saves; slots 1-8 card library, slots 9-10 built-in",
+      "origin": "D13"
+    },
+    {
+      "area": "uhd_4k_bitrate",
+      "v152": "100 Mbps fixed",
+      "v160_d13": "100 / 160 Mbps target for 3840x2160 24p/25p/30p; resets to 100 Mbps on power-on",
+      "origin": "D13"
+    },
+    {
+      "area": "digital_teleconverter_2x_electronic_saf",
+      "v152": "1.2x-1.8x; 2x + S-AF half-press focus bug",
+      "v160_d13": "2x added and half-press AF under S-AF / S-AF+MF fixed",
+      "origin": "2x=D09, AF fix=D13"
+    },
+    {
+      "area": "debug_logging",
+      "v152": "off by default",
+      "v160_d13": "on by default (toggle in Setup Menu); adds 2x electronic single-shot AF stages, shutter sound entry counts, latest UHD bitrate request; card writes paused while recording",
+      "origin": "D09; default-on and new fields=D13"
+    },
+    {
+      "area": "disabled_in_d13",
+      "v152": false,
+      "v160_d13": false,
+      "origin": "D13 removal from D09",
+      "summary": "Anamorphic desqueeze monitoring, RL red soft glow, color-wheel Effect, ART filter density C"
+    },
+    {
+      "area": "still_not_open",
+      "v152": false,
+      "v160_d13": false,
+      "origin": "-",
+      "summary": "Curtain close on power-off, Live ND, HHHR, starry-sky AF, subject detection, 2nd-gen face detection, FHD120, 4K 50/60p, Panasonic cooperative IS, standalone monitoring LUT, MOV EI metadata"
+    }
+  ],
+  "reproducible_d13_patches": [
+    {
+      "pr": 4,
+      "script": "scripts/patch_e125_d13_english.cjs",
+      "feature": "English UTF-16LE menu strings (Issue #1)",
+      "body_offsets_hex": ["0x4b2d20", "0x4ca64c", "0x4bb7b8"],
+      "accepted_source_sha256": ["d5ca2cb0edf053d66963d7cbeb72fb56ea7124401d0d601505dc015455cb66fc"],
+      "output_sha256_prefix": "21910d6c",
+      "verification": "real camera confirmed"
+    },
+    {
+      "pr": 5,
+      "script": "scripts/patch_e125_d13_preview.mjs",
+      "feature": "Q-LUT quick-selection overlay 5x7 bitmap glyphs (Issue #2)",
+      "body_offsets_hex": ["0x4c22e2", "0x4c21f4", "0x4c221b", "0x4c2240", "0x4c225b", "0x4c227d", "0x4c2b48", "0x4c240e", "0xd57d11"],
+      "accepted_source_sha256": [
+        "d5ca2cb0edf053d66963d7cbeb72fb56ea7124401d0d601505dc015455cb66fc",
+        "c13577c71c4f2fd96a212aaeb9c780c2d2c09fb9fad4f8187d34e9ca94667014"
+      ],
+      "output_sha256": "5669ff429b8d217cbcd004f936d13cb1add36705a7eab4152ae93135faf498e5",
+      "verification": "combined TEST4C real camera; standalone static/container only"
+    },
+    {
+      "pr": 6,
+      "script": "scripts/patch_e125_d13_exif.mjs",
+      "feature": "Q-LUT name in JPEG EXIF UserComment",
+      "requires_pr": 5,
+      "body_offsets_hex": ["0x4c2a3c"],
+      "verification": "4 real-camera JPEGs (TEST5F); burst/concurrency untested"
+    },
+    {
+      "pr": 7,
+      "script": "scripts/patch_e125_d13_iso_nr.mjs",
+      "feature": "D1 JPEG NR ISO-adaptive",
+      "body_offsets_hex": ["0x4b33fa", "0x4b3409", "0xbae68e", "0xbae6ba", "0xbae6c6", "0xbae6e0"],
+      "accepted_source_sha256": [
+        "d5ca2cb0edf053d66963d7cbeb72fb56ea7124401d0d601505dc015455cb66fc",
+        "5669ff429b8d217cbcd004f936d13cb1add36705a7eab4152ae93135faf498e5",
+        "6af5a2be58637dd376f8a387b9c9a80a934deccc130e73a1585d56003efa300e"
+      ],
+      "verification": "6 real-camera ISO groups + 233280 simulated; standalone relocated build not separately flashed"
+    }
+  ],
+  "not_published": "Monolithic D13 build script and full byte-level diff of the original D13 build (built privately)"
+}

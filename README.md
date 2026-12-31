@@ -20,6 +20,7 @@
 | 原厂恢复 | `E125_v3.7.0_FACTORY.BIN` | 故障救回用，见 [Release v1.4.0-Stable](https://github.com/jinl1874/em12-firmware/releases/tag/v1.4.0-Stable) |
 
 > 机内设置菜单仍显示版本 `3.7.0` 属正常，请以上述 SHA-256 核对固件。GitHub 自动生成的 Source code 压缩包不含刷机文件，请下载 Release 附件中的 BIN。
+> v1.6.0 D13 的功能差异与补丁清单见 [docs/E125_v1.6.0_D13_PATCH_MANIFEST.md](docs/E125_v1.6.0_D13_PATCH_MANIFEST.md) 与 [patches/E125_v1.6.0_D13_feature_manifest.json](patches/E125_v1.6.0_D13_feature_manifest.json)。
 > 32 档 Q-LUT 附件 `QLUT32.BIN`（186,432 B，SHA `b6f874b5ed9201538f632a742c7e612fe2ce5a575dc0cd88620ff1634893c64c`）随 [Release v1.6.1-alpha](https://github.com/jinl1874/em12-firmware/releases/tag/v1.6.1-alpha) 的 `QLUT-E125-32.zip` 提供，放在卡根且存在时优先于旧的 `QLU40.BIN` / `QLU41.BIN`。
 
 ## 三、所有功能（v1.6.1-alpha 含）

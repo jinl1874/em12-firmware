@@ -20,6 +20,7 @@ This repository hosts third-party firmware modifications for the Olympus OM-D E-
 | Factory recovery | `E125_v3.7.0_FACTORY.BIN` | For recovering from a failed flash; see [Release v1.4.0-Stable](https://github.com/jinl1874/em12-firmware/releases/tag/v1.4.0-Stable) |
 
 > The in-camera setup menu still shows version `3.7.0` — this is normal. Verify the installed firmware using the SHA-256 hashes above. GitHub's auto-generated "Source code" archives do **not** contain flashable files; always download the BIN from the Release assets.
+> For the v1.6.0 D13 feature diff and patch manifest, see [docs/E125_v1.6.0_D13_PATCH_MANIFEST.md](docs/E125_v1.6.0_D13_PATCH_MANIFEST.md) and [patches/E125_v1.6.0_D13_feature_manifest.json](patches/E125_v1.6.0_D13_feature_manifest.json).
 > The optional 32-slot Q-LUT library `QLUT32.BIN` (186,432 B, SHA `b6f874b5ed9201538f632a742c7e612fe2ce5a575dc0cd88620ff1634893c64c`) ships in `QLUT-E125-32.zip` on [Release v1.6.1-alpha](https://github.com/jinl1874/em12-firmware/releases/tag/v1.6.1-alpha). When placed on the card root it takes priority over the older `QLU40.BIN` / `QLU41.BIN`.
 
 ## 3. Features (including v1.6.1-alpha)
